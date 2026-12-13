@@ -1,0 +1,349 @@
+.shelf {
+  display: grid;
+  gap: 14px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.shelf .card {
+  padding: 0 0 10px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+.gameTile h3 {
+  font-size: 1.08rem;
+}
+.cover {
+  height: 96px;
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  background: #bde8d4;
+  overflow: hidden;
+  border-bottom: 2px solid var(--line);
+}
+.cover:before {
+  position: absolute;
+  content: '';
+  inset: 0;
+  background: radial-gradient(#fffeec90 1.5px, transparent 2px);
+  background-size: 12px 12px;
+}
+.Puzzle .cover {
+  background-color: #ffd280;
+}
+.Arcade .cover {
+  background-color: #d9c6fa;
+}
+.Pet .cover {
+  background-color: #ffcabb;
+}
+.Learn .cover {
+  background-color: #ace2ff;
+}
+.cover.cover0,
+.pondScene,
+.bubbles,
+.bath {
+  background: url('/art/pond.png') center/cover;
+}
+.cover.cover1 {
+  background: url('/art/town.png') 5% 77%/260%;
+}
+.cover.cover2 {
+  background-color: #a1def4;
+}
+.cover.cover0:before,
+.cover.cover1:before {
+  background: #47264222;
+}
+.cover svg {
+  position: relative;
+  filter: drop-shadow(0 3px 0 #fff9) drop-shadow(0 5px 2px #54302644);
+}
+.gameTile:hover svg {
+  transform: scale(1.12);
+}
+.pondScene,
+.bubbles,
+.bath,
+.runway {
+  position: relative;
+  border: 3px solid var(--coffee);
+  overflow: hidden;
+  border-radius: 14px;
+  aspect-ratio: 1.67;
+  width: 100%;
+  min-height: 168px;
+}
+.pondScene .sa-pet {
+  position: absolute;
+  bottom: 8%;
+  left: 5%;
+}
+.pier {
+  height: 13%;
+  width: 35%;
+  bottom: 0;
+  left: 0;
+  position: absolute;
+  background: repeating-linear-gradient(90deg, #da8641 0 27px, #6c3d1a 27px 30px);
+  border: 3px solid var(--coffee);
+  box-shadow: inset 0 5px #ffca6b;
+}
+.float {
+  position: absolute;
+  left: 67%;
+  top: 63%;
+  width: 17px;
+  height: 20px;
+  border-radius: 50%;
+  border: 2px solid var(--coffee);
+  background: linear-gradient(#e43d28 45%, white 45%);
+  animation: bob 1s infinite;
+}
+.float:before {
+  content: '';
+  width: 42px;
+  height: 9px;
+  border: 2px solid white;
+  border-radius: 50%;
+  position: absolute;
+  bottom: -8px;
+  left: -16px;
+}
+.fishingline {
+  position: absolute;
+  width: 45%;
+  border-bottom: 2px solid white;
+  bottom: 31%;
+  left: 23%;
+  height: 35%;
+  border-radius: 0 0 50% 50%;
+  transform: rotate(2deg);
+}
+.tackle {
+  position: relative;
+  background: #eb996c;
+  border: 2px solid var(--coffee);
+  border-radius: 7px;
+  height: 23px;
+}
+.tackle span {
+  position: absolute;
+  height: 100%;
+  background: #89ca50;
+  border-inline: 2px solid var(--green);
+}
+.tackle b {
+  position: absolute;
+  width: 10px;
+  background: white;
+  border: 2px solid var(--coffee);
+  height: 170%;
+  top: -35%;
+  transform: translateX(-50%);
+  border-radius: 5px;
+}
+.plots {
+  display: flex;
+  justify-content: space-around;
+  gap: 12px;
+  border-radius: 14px;
+  background: url('/art/town.png') center 57% / 300%;
+  padding: 75px 6px 25px;
+  border: 2px solid var(--coffee);
+}
+.plots button {
+  width: 30%;
+}
+.plots .chip {
+  margin-top: 20px;
+  color: var(--ink);
+  padding: 5px 10px;
+}
+.soil {
+  display: grid;
+  place-items: center;
+  position: relative;
+  background: #935733;
+  height: 55px;
+  border: 4px solid #704127;
+  box-shadow:
+    inset 0 6px #cc8e4e,
+    0 5px #5c4928;
+  border-radius: 28%;
+}
+.soil svg {
+  margin-top: -44px;
+}
+.bubbles {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  padding: 12px;
+  aspect-ratio: 1.35;
+  background-size: auto 180%;
+  background-position: center 88%;
+}
+.bubbles button {
+  display: grid;
+  place-items: center;
+  animation: bob 1.8s infinite;
+}
+.bubbles i,
+.bath button {
+  border-radius: 50%;
+  aspect-ratio: 1;
+  background:
+    radial-gradient(circle at 30% 25%, #fff 0 8%, transparent 9% 100%),
+    linear-gradient(135deg, #bef8ff, #a9f8ff44, #ffcfed);
+  border: 2px solid #fff;
+  box-shadow:
+    inset -3px -6px 5px #adbafa88,
+    0 4px 8px #11697f42;
+}
+.bubbles button:hover i {
+  scale: 1.12;
+}
+.bath {
+  display: grid;
+  place-items: center;
+}
+.bath button {
+  position: absolute;
+  width: 13%;
+}
+.memory,
+.sliding,
+.numbers,
+.hunt {
+  display: grid;
+  gap: 7px;
+  width: min(100%, 45vh);
+  margin: auto;
+  touch-action: none;
+}
+.memory button,
+.sliding button,
+.numbers b,
+.hunt button {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  min-width: 0;
+  padding: 0;
+  border-radius: 9px;
+  overflow: hidden;
+  font-size: 1.15rem;
+}
+.memory button,
+.sliding button {
+  background: #bfaaec;
+  border: 2px solid #4a2e48;
+  box-shadow:
+    0 3px #4a3045,
+    inset 0 0 0 4px #e6d9fe;
+}
+.memory button.open,
+.sliding button {
+  background: #fff3ca;
+  box-shadow: 0 2px #492719;
+}
+.memory .matched {
+  background: #cef0ab !important;
+}
+.sliding button {
+  position: relative;
+}
+.sliding small {
+  position: absolute;
+  left: 3px;
+  top: 3px;
+  background: #fff7e4;
+  padding: 0 5px;
+  border-radius: 4px;
+  color: #58361a;
+}
+.sliding button:disabled {
+  opacity: 0.2;
+}
+.sliding button:hover {
+  border-color: orange;
+}
+.numbers {
+  grid-template-columns: repeat(4, 1fr);
+  padding: 8px;
+  border-radius: 13px;
+  background: #866948;
+}
+.numbers b {
+  font-size: clamp(1.3rem, 3.7vh, 2.5rem);
+  font-family: var(--pixel);
+  font-weight: 400;
+  color: #462b1a;
+}
+.trail {
+  position: relative;
+  aspect-ratio: 1;
+  width: min(100%, 45vh);
+  margin: auto;
+  background: conic-gradient(#badd91 25%, #d6edaa 0 50%, #badd91 0 75%, #d6edaa 0) 0/20% 20%;
+  border: 4px solid var(--coffee);
+  border-radius: 10px;
+  touch-action: none;
+}
+.trail i {
+  position: absolute;
+  width: 10%;
+  height: 10%;
+  background: #4d9d49;
+  border: 2px solid #286338;
+  border-radius: 20%;
+}
+.trail .head {
+  background: #276d42;
+  border-radius: 42%;
+}
+.runway {
+  background: url('/art/town.png') center 57%/200%;
+  touch-action: none;
+}
+.runway span {
+  position: absolute;
+}
+.basket {
+  background: #d18b3b;
+  border: 3px solid #462e1a;
+  border-radius: 4px 4px 18px 18px;
+  color: #fee098;
+  font-size: 1.35rem;
+  width: 22%;
+  bottom: 4%;
+}
+@media (max-width: 615px) {
+  .shelf {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
+  }
+  .cover {
+    height: 84px;
+  }
+  .gameTile h3 {
+    font-size: 1rem;
+  }
+  .bubbles {
+    aspect-ratio: 1.1;
+  }
+  .hunt {
+    gap: 3px;
+  }
+  .hunt button {
+    min-height: 28px;
+  }
+  .memory,
+  .sliding {
+    gap: 5px;
+  }
+}

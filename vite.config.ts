@@ -1,0 +1,9 @@
+import { existsSync } from 'node:fs'
+import { defineConfig } from 'vite'
+import react from '@vitejs/plugin-react'
+import { sites } from './scripts/sites-vite-plugin'
+export default defineConfig({
+  plugins: [react(), existsSync('.openai/hosting.json') && sites({ mockAuth: false })],
+  base: './',
+  build: { outDir: 'dist/client', chunkSizeWarningLimit: 820 },
+})

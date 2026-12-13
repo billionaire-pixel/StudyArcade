@@ -1,0 +1,102 @@
+.sa-pet {
+  display: inline-block;
+  aspect-ratio: 1;
+  height: auto;
+  flex: none;
+  overflow: visible;
+  vertical-align: middle;
+  user-select: none;
+  pointer-events: none;
+  image-rendering: pixelated;
+}
+.sa-pet-head {
+  animation: sa-nod 3s steps(1, end) infinite;
+}
+.sa-pet-tail {
+  animation: sa-swish 2.4s steps(4, end) infinite;
+  transform-origin: 71% 85%;
+}
+.sa-pet-open {
+  animation: sa-open 5.3s steps(1, end) infinite;
+}
+.sa-pet-blink {
+  opacity: 0;
+  animation: sa-blink 5.3s steps(1, end) infinite;
+}
+.sa-pet--happy .sa-pet-motion {
+  animation: sa-hop 0.55s steps(6, end) infinite;
+}
+.sa-pet--sleep .sa-pet-head {
+  animation: sa-doze 3.6s steps(3, end) infinite;
+}
+.sa-pet--sleep .sa-pet-tail {
+  animation: none;
+}
+@keyframes sa-nod {
+  0%,
+  55%,
+  100% {
+    transform: translateY(0);
+  }
+  61%,
+  93% {
+    transform: translateY(2.78%);
+  }
+}
+@keyframes sa-swish {
+  0%,
+  100% {
+    transform: rotate(-4deg);
+  }
+  50% {
+    transform: rotate(8deg);
+  }
+}
+@keyframes sa-open {
+  0%,
+  48%,
+  96% {
+    opacity: 1;
+  }
+  45%,
+  93% {
+    opacity: 0;
+  }
+}
+@keyframes sa-blink {
+  0%,
+  48%,
+  96% {
+    opacity: 0;
+  }
+  45%,
+  93% {
+    opacity: 1;
+  }
+}
+@keyframes sa-hop {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  42% {
+    transform: translateY(-13%);
+  }
+  85% {
+    transform: translateY(0);
+  }
+}
+@keyframes sa-doze {
+  0%,
+  100% {
+    transform: translateY(3%);
+  }
+  50% {
+    transform: translateY(6%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sa-pet * {
+    animation: none !important;
+  }
+}

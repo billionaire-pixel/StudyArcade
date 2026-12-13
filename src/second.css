@@ -1,0 +1,395 @@
+.townLink {
+  position: absolute;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  gap: 0.43em;
+  z-index: 3;
+  padding: 0.36em 0.77em 0.5em;
+  font: 400 clamp(20px, 1.8vw, 32px) / 1 var(--pixel);
+  border-radius: 14px;
+  white-space: nowrap;
+}
+.squareLink {
+  top: 23.8%;
+  background: #ffe2b0;
+}
+.bookLink {
+  top: 71.7%;
+  background: #fdf0c3;
+}
+.townLink:hover {
+  filter: brightness(1.07);
+  transform: translate(-50%, -56%);
+}
+:lang(zh) .townLink {
+  font: 900 1.07rem/1.22 var(--font);
+}
+:lang(zh) .start {
+  letter-spacing: 0;
+}
+:lang(zh) h2 {
+  font-size: 1.6rem;
+}
+:lang(zh) .toolbar .start {
+  font-size: 1.6rem;
+}
+.folio {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  background: linear-gradient(100deg, #9f5035, #723926);
+  border: 3px solid #522d24;
+  border-radius: 12px;
+  padding: 14px;
+  box-shadow:
+    0 4px #4b2b20,
+    inset 0 0 0 3px #c28c56;
+}
+.specimen {
+  min-width: 0;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  text-align: center;
+  align-items: stretch;
+  justify-content: flex-start;
+  gap: 5px;
+  padding: 11px 12px;
+  border-radius: 6px;
+  background: linear-gradient(125deg, #fff7d9, #ffe4ad);
+  border: 2px solid #ecbb68;
+  color: #4b3426;
+  box-shadow:
+    inset 0 0 0 3px #fff2cc,
+    0 3px #4d2416;
+  transition: transform 0.15s;
+}
+.specimen small {
+  color: #705237;
+  font-size: 0.82rem;
+}
+.specimen:hover {
+  transform: translateY(-3px);
+}
+.specimen .fig {
+  width: 100%;
+  height: 64px;
+  display: grid;
+  place-items: center;
+  filter: drop-shadow(0 3px #7f503935);
+}
+.fishArt {
+  width: 100%;
+  height: 61px;
+  image-rendering: pixelated;
+}
+.specimen .rarity {
+  letter-spacing: 0.035em;
+  font-weight: 900;
+  color: #93521a;
+}
+.gilded {
+  background: linear-gradient(140deg, #fff8c5, #ffd788 51%, #fff3cc);
+  border-color: #ffb528;
+}
+.unseen {
+  background: #dcd8cb;
+  border-color: #b4ae9b;
+  box-shadow:
+    inset 0 0 0 3px #ece8df,
+    0 3px #4d2416;
+}
+.unseen .fig {
+  filter: grayscale(1) brightness(0.52);
+  opacity: 0.54;
+}
+.unseen small,
+.unseen .rarity {
+  color: #57554d;
+}
+.counter,
+.squareScene {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-evenly;
+  width: 100%;
+  border: 3px solid #593726;
+  border-radius: 14px;
+  isolation: isolate;
+  background: repeating-linear-gradient(90deg, #fbd5a9 0 15px, #ffe6bd 15px 31px);
+  padding: 32px 10px 14px;
+  overflow: hidden;
+}
+.counter:before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 22px;
+  background: repeating-linear-gradient(90deg, #c8543f 0 21px, #fff6db 21px 42px);
+  border-bottom: 4px solid #713626;
+  box-shadow: 0 4px #8f3c2326;
+}
+.counter:after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  border-top: 4px solid #562e24;
+  height: 17px;
+  background: #bd714a;
+  box-shadow: inset 0 4px #ffce77;
+}
+.ticket {
+  position: relative;
+  z-index: 1;
+  padding: 9px 12px 12px;
+  border: 2px solid #744534;
+  background: #fff9e0;
+  border-radius: 9px;
+  color: #4d2e27;
+  box-shadow: 0 3px #9f643d77;
+}
+.ticket small,
+.queuePet small {
+  color: #804234;
+}
+.queuePet {
+  width: 15%;
+  text-align: center;
+}
+.ingredient {
+  display: grid;
+  place-items: center;
+  flex: 1;
+  gap: 5px;
+  min-width: 0;
+}
+.ingredient small {
+  color: inherit;
+}
+.soundBox .row {
+  min-width: 0;
+}
+.squareScene {
+  background: linear-gradient(#99d4ef, #dff2eb 66%, #acd46e 66%, #8abe55);
+  padding: 16px 6px;
+  gap: 6px;
+}
+.squareScene .card {
+  max-width: 420px;
+  padding: 12px;
+  text-align: center;
+}
+.square .connected {
+  color: var(--green);
+}
+.square article,
+.square textarea,
+.square p,
+.square b,
+.square small,
+.content h3,
+.content p,
+.content .btn {
+  overflow-wrap: anywhere;
+}
+.photo {
+  display: block;
+  width: 100%;
+  cursor: zoom-in;
+  background: var(--base);
+  border-radius: 10px;
+}
+.photo img {
+  max-height: 240px;
+  width: 100%;
+  display: block;
+  object-fit: contain;
+  border-radius: 10px;
+}
+.photo.zoom img {
+  max-height: none;
+}
+.photo.zoom {
+  cursor: zoom-out;
+}
+.reply {
+  padding: 7px 0 7px 14px;
+  border-left: 4px solid var(--grass);
+}
+.hunt.advanced {
+  width: min(100%, 440px);
+  gap: 3px;
+}
+.hunt.advanced button,
+.hunt button {
+  min-height: 0;
+  line-height: 1;
+  border-radius: 5px;
+  min-width: 0;
+  font-size: clamp(0.79rem, 3.4vw, 1.09rem);
+  padding: 0;
+}
+.hunt .found {
+  background: #8ed0af;
+  color: #224733;
+}
+.night .scenery {
+  filter: brightness(0.62) saturate(0.78) hue-rotate(38deg);
+}
+.night .world:before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: linear-gradient(#16276879, transparent 52%, #06263e30);
+  pointer-events: none;
+}
+.night .dust i {
+  background: #fffaff;
+  box-shadow: 0 0 8px #ffdc6e;
+}
+.night .world .frame {
+  color: #4a2f20;
+}
+.night .room,
+.night .pondScene {
+  box-shadow: inset 0 0 0 300px #18234a45;
+}
+.night .tabs .selected,
+.night .chip.selected,
+.night .selected.card {
+  color: var(--green);
+  background: var(--pale);
+}
+.night .btn.primary,
+.night .badge {
+  color: #203316;
+}
+:lang(zh) .toolbar .start {
+  font-weight: 900;
+}
+@media (max-aspect-ratio: 1/1) {
+  .squareLink {
+    top: 36.2%;
+  }
+  .bookLink {
+    top: 74%;
+  }
+  .townLink {
+    font-size: 1.2rem;
+    padding: 7px 12px 9px;
+  }
+  .townLink svg {
+    width: 19px;
+    height: 19px;
+  }
+}
+@media (max-width: 620px) {
+  .folio {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding: 9px;
+    gap: 9px;
+  }
+  .specimen {
+    padding: 8px;
+  }
+  .specimen .fig {
+    height: 50px;
+  }
+  .fishArt {
+    height: 46px;
+  }
+  .queuePet {
+    display: none;
+  }
+  .ticket h3 {
+    font-size: 0.95rem;
+  }
+  .counter {
+    gap: 7px;
+  }
+  .squareScene .sa-pet:last-child {
+    display: none;
+  }
+  .squareScene .card {
+    padding: 8px;
+    flex: 1;
+  }
+  .square .row {
+    flex-wrap: wrap;
+  }
+  .squareScene .card h3 {
+    font-size: 1.05rem;
+  }
+  .squareScene small {
+    font-size: 0.81rem;
+  }
+  .ingredient {
+    padding-inline: 3px;
+  }
+  .ingredient small {
+    font-size: 0.78rem;
+  }
+  :lang(zh) .toolbar .start {
+    font-size: 1.12rem;
+  }
+  :lang(zh) .townLink {
+    font-size: 0.95rem;
+  }
+}
+@media (max-height: 600px) and (orientation: landscape) {
+  .townLink {
+    font-size: 1.04rem;
+    padding: 4px 10px 6px;
+  }
+  .townLink svg {
+    width: 17px;
+    height: 17px;
+  }
+  .squareLink {
+    top: 22%;
+  }
+  .bookLink {
+    top: 70.5%;
+  }
+  .toolbar {
+    bottom: 2%;
+  }
+  :lang(zh) .townLink {
+    font-size: 0.86rem;
+  }
+}
+@media (max-width: 370px) {
+  .content {
+    padding: 12px;
+  }
+  .townLink {
+    font-size: 1.1rem;
+  }
+  .squareLink {
+    top: 35%;
+  }
+  .bookLink {
+    top: 72%;
+  }
+  .ticket {
+    padding: 7px;
+  }
+  .btn {
+    font-size: 0.86rem;
+  }
+}
+
+.srOrder {
+  position: absolute;
+  overflow: hidden;
+  clip-path: inset(50%);
+  width: 1px;
+  height: 1px;
+  white-space: nowrap;
+}
