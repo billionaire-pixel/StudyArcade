@@ -545,12 +545,14 @@ export function Stats() {
     </Panel>
   )
 }
+import { personal, account, leave } from '../local'
 export function SettingsPage() {
   const { d, storageOK } = useTown()
   const [goal, setGoal] = useState(d.goal),
     [restore, setRestore] = useState(null)
   return (
     <Panel title="Settings" icon="bag">
+      {personal && <button className="btn" onClick={leave}>{account==='guest'||!account?(d.lang==='zh'?'访客 · 登录或注册':'Guest · Log in or sign up'):account+(d.lang==='zh'?' · 退出登录':' · Log out')}</button>}
       <div className="stack">
         <button className="btn" onClick={() => go('guide')}>
           {t('Town guide')}

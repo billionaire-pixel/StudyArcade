@@ -311,5 +311,9 @@ function App() {
     </>
   )
 }
-startClock()
-createRoot(document.getElementById('root')!).render(<App />)
+import { personal, account } from './local'
+import { Login } from './Login'
+const root = createRoot(document.getElementById('root')!)
+function launch(){ startClock(); root.render(<App />) }
+if(personal && !account) root.render(<Login guest={launch}/>)
+else launch()

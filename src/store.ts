@@ -1,10 +1,12 @@
 import { useSyncExternalStore } from 'react'
 import { initial, type Save, finishTimer, remaining, day } from './domain.ts'
+import { prefix } from './local.ts'
 const key = 'studyarcade-v1'
 const subs = new Set<() => void>()
 const memory = new Map<string, string>()
 let storageOK = true
 export function read(k: string) {
+  k = prefix + k
   try {
     return storageOK ? localStorage.getItem(k) : memory.get(k)
   } catch {
@@ -13,6 +15,7 @@ export function read(k: string) {
   }
 }
 export function write(k: string, v: string) {
+  k = prefix + k
   memory.set(k, v)
   try {
     if (storageOK) localStorage.setItem(k, v)
@@ -104,7 +107,7 @@ export function startClock() {
   }, 500)
   document.addEventListener('visibilitychange', settle)
   window.addEventListener('storage', (e) => {
-    if (e.key === key) {
+    if (e.key === prefix + key) {
       save = retrieve()
       if (save.notice) go('finished')
       else if (screen === 'finished') go('world')

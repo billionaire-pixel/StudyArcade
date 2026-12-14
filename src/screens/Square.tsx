@@ -23,6 +23,7 @@ type Board = {
   notes: Note[]
   ranking: { nick: string; minutes: number; mine: number }[]
 }
+import { personal } from '../local'
 const endpoint = '/api/square'
 async function request(data?: any, village = false) {
   const res = await fetch(
@@ -126,7 +127,7 @@ export function Square() {
   )
   const active = useRef(0)
   async function refresh() {
-    if (location.protocol === 'file:' || document.querySelector('meta[name="portable"]')) {
+    if (personal || location.protocol === 'file:' || document.querySelector('meta[name="portable"]')) {
       connect('offline')
       return
     }
@@ -247,6 +248,7 @@ export function Square() {
   }
   return (
     <>
+      {personal && <div role="note" style={{textAlign:'center',padding:6}}>{d.lang==='zh'?'本机版 · 邻居为虚构角色，未开放联机、发帖和实时排名。':'Local demo · Fictional neighbors. Multiplayer, posting and live rankings are offline.'}</div>}
       <Village
         homes={board.homes || []}
         notes={board.notes}
